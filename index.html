@@ -10,14 +10,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --primary: #714B67;
-            --primary-light: #8f6083;
-            --accent: #00A09D;
-            --bg: #f8f9fa;
-            --surface: #ffffff;
-            --text: #1f2937;
-            --text-muted: #6b7280;
-            --border: #e5e7eb;
+            --primary: #0F172A;
+            --primary-light: #334155;
+            --accent: #10B981;
+            --accent-soft: #ECFDF5;
+            --tag-bg: #E2E8F0;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
         }
 
         * {
@@ -69,12 +71,12 @@
         }
 
         .nav-links a:hover {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .hero {
-            background: linear-gradient(135deg, #714B67 0%, #4b3145 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
             padding: 5rem 2rem;
             text-align: center;
         }
@@ -93,13 +95,13 @@
         .hero h2 {
             font-size: 1.25rem;
             font-weight: 400;
-            color: #e5d8e2;
+            color: #CBD5E1;
             margin-bottom: 1.5rem;
         }
 
         .hero p {
             font-size: 1.05rem;
-            color: #f3edf1;
+            color: #E2E8F0;
             margin-bottom: 2rem;
         }
 
@@ -127,12 +129,12 @@
 
         .btn-primary {
             background-color: var(--accent);
-            color: #ffffff;
+            color: #FFFFFF;
         }
 
         .btn-outline {
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: #FFFFFF;
         }
 
         section {
@@ -149,6 +151,10 @@
             display: flex;
             align-items: center;
             gap: 0.6rem;
+        }
+
+        .section-title i {
+            color: var(--accent);
         }
 
         .skills-grid {
@@ -177,7 +183,7 @@
         }
 
         .tag {
-            background-color: #f3edf1;
+            background-color: var(--tag-bg);
             color: var(--primary);
             padding: 0.35rem 0.75rem;
             border-radius: 999px;
@@ -196,7 +202,7 @@
             padding: 1.75rem;
             border-radius: 12px;
             border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
+            border-left: 4px solid var(--accent);
         }
 
         .exp-header {
@@ -222,7 +228,7 @@
         }
 
         .exp-company {
-            color: var(--accent);
+            color: #059669;
             font-weight: 500;
             margin-bottom: 0.75rem;
             font-size: 0.95rem;
@@ -230,7 +236,7 @@
 
         .exp-card ul {
             padding-left: 1.25rem;
-            color: #374151;
+            color: #334155;
             font-size: 0.95rem;
         }
 
@@ -256,7 +262,7 @@
         }
 
         .project-card:hover {
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
             transform: translateY(-3px);
         }
 
@@ -264,8 +270,8 @@
             display: inline-block;
             font-size: 0.75rem;
             font-weight: 600;
-            color: var(--accent);
-            background: #e6f6f5;
+            color: #047857;
+            background: var(--accent-soft);
             padding: 0.2rem 0.6rem;
             border-radius: 4px;
             margin-bottom: 0.75rem;
@@ -324,7 +330,7 @@
         }
 
         .social-links a:hover {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         @media (max-width: 640px) {
@@ -360,7 +366,7 @@
             <h2>Odoo Developer &bull; ERP Techno-Functional Consultant &bull; Python Developer</h2>
             <p>
                 Delivering end-to-end ERP solutions, upgrade-safe custom modules, workflow automation,
-                and integrations across the Middle East and Africa with 4+ years of hands-on experience.
+                and ZATCA compliance across the Middle East and Africa with 4+ years of hands-on experience.
             </p>
             <div class="hero-buttons">
                 <a href="https://www.linkedin.com/in/huda-abdalla" target="_blank" class="btn btn-primary">
@@ -396,7 +402,7 @@
                 </div>
             </div>
             <div class="skill-card">
-                <h3>Integrations & Automation</h3>
+                <h3>ZATCA & Automation</h3>
                 <div class="tags">
                     <span class="tag">ZATCA OAuth</span>
                     <span class="tag">Workflow Automation</span>
