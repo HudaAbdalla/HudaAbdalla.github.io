@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huda Abdalla | Odoo Developer & ERP Consultant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #714B67;
+            --primary-light: #8f6083;
+            --accent: #00A09D;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #714B67 0%, #4b3145 100%);
+            color: #ffffff;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #e5d8e2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #f3edf1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: #ffffff;
+        }
+
+        /* Main Sections */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #f3edf1;
+            color: var(--primary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .exp-card {
+            background: var(--surface);
+            padding: 1.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-role {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .exp-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .exp-card ul {
+            padding-left: 1.25rem;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        .exp-card li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            padding: 1.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .project-version {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: #e6f6f5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .project-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Education Grid */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .edu-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .edu-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Huda Abdalla</a>
+            <nav class="nav-links">
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-container">
+            <h1>Huda Abdalla</h1>
+            <h2>Odoo Developer &bull; ERP Techno-Functional Consultant &bull; Python Developer</h2>
+            <p>
+                Delivering end-to-end ERP solutions, upgrade-safe custom modules, workflow automation, 
+                and API integrations across the Middle East and Africa with 4+ years of hands-on experience.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://www.linkedin.com/in/huda-abdalla" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-linkedin"></i> LinkedIn Profile
+                </a>
+                <a href="https://github.com/HudaAbdalla" target="_blank" class="btn btn-outline">
+                    <i class="fab fa-github"></i> GitHub Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section id="skills">
+        <h2 class="section-title"><i class="fas fa-tools"></i> Technical Stack & Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Odoo & ERP Development</h3>
+                <div class="tags">
+                    <span class="tag">Odoo 17</span>
+                    <span class="tag">Odoo 18</span>
+                    <span class="tag">Odoo 19</span>
+                    <span class="tag">Enterprise & Community</span>
+                    <span class="tag">Owl Framework</span>
+                    <span class="tag">QWeb</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>Languages & Web</h3>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">XML</span>
+                    <span class="tag">HTML5</span>
+                    <span class="tag">Bootstrap</span>
+                    <span class="tag">Java (Android)</span>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>Integrations & Analytics</h3>
+                <div class="tags">
+                    <span class="tag">XML-RPC API</span>
+                    <span class="tag">JSON-RPC API</span>
+                    <span class="tag">ZATCA OAuth</span>
+                    <span class="tag">Data Analytics</span>
+                    <span class="tag">Workflow Automation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title"><i class="fas fa-briefcase"></i> Professional Experience</h2>
+        <div class="timeline">
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-role">Odoo Developer</div>
+                    <div class="exp-date">Sep 2024 – Dec 2024</div>
+                </div>
+                <div class="exp-company">Farha Holding Co. &bull; Remote</div>
+                <ul>
+                    <li>Customized Odoo modules across multiple departments to align with operational requirements.</li>
+                    <li>Built automated workflows that reduced manual administrative tasks by 20–30%.</li>
+                </ul>
+            </div>
+
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-role">Odoo Techno-Functional Developer</div>
+                    <div class="exp-date">May 2023 – May 2024</div>
+                </div>
+                <div class="exp-company">Sharing Group &bull; Kuwait</div>
+                <ul>
+                    <li>Customized and maintained Odoo modules serving 100+ active users across the organization.</li>
+                    <li>Reduced recurring technical issues by 35% through structured debugging and modular architecture.</li>
+                    <li>Designed automated workflows that improved overall operational efficiency by up to 20%.</li>
+                </ul>
+            </div>
+
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-role">Odoo Techno-Functional Engineer & Application Support</div>
+                    <div class="exp-date">Jan 2022 – Apr 2023</div>
+                </div>
+                <div class="exp-company">Appness Technology &bull; Sudan & Oman</div>
+                <ul>
+                    <li>Resolved 300+ support tickets across Sales, Purchase, HR, Inventory, and Accounting with a 95% satisfaction rate.</li>
+                    <li>Authored comprehensive user manuals for 10+ modules and trained 50+ end-users.</li>
+                </ul>
+            </div>
+
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-role">Earlier Roles & Training</div>
+                    <div class="exp-date">2017 – 2022</div>
+                </div>
+                <div class="exp-company">Khartoum, Sudan</div>
+                <ul>
+                    <li><strong>Odoo Developer Trainee</strong> (Nov 2021 – Jan 2022) — Built custom modules and practiced Odoo framework fundamentals.</li>
+                    <li><strong>Teaching Assistant</strong> — Sudan University of Science & Technology & Alofoug College.</li>
+                    <li><strong>Android Developer (Java/XML)</strong> — Shield Labs | <strong>Network & Technical Support Engineer</strong> — Switch Group.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title"><i class="fas fa-rocket"></i> Featured Odoo Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div>
+                    <span class="project-version">Odoo 19 Enterprise</span>
+                    <h3>bank_transfer_requests</h3>
+                    <p>Custom module for branch-to-headquarter payment requests featuring multi-company security groups and structured approval workflows.</p>
+                </div>
+                <div class="tags"><span class="tag">Multi-Company</span><span class="tag">Workflows</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-version">Odoo 19 Enterprise</span>
+                    <h3>NGO Project Budgets</h3>
+                    <p>Customized project budgeting by linking tasks and subtasks with filtered analytic accounts to streamline NGO financial tracking.</p>
+                </div>
+                <div class="tags"><span class="tag">Analytic Accounting</span><span class="tag">Project</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-version">Odoo 19</span>
+                    <h3>Field Service Customization</h3>
+                    <p>Extended Field Service to track products, tools, warehouses, and locations, automatically assigning default items based on maintenance type.</p>
+                </div>
+                <div class="tags"><span class="tag">Field Service</span><span class="tag">Inventory</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-version">Odoo 19</span>
+                    <h3>HR Contract & Accounting Bridge</h3>
+                    <p>Added binary contract attachment fields to employee profiles and bridged Accounting menus and views directly into the Project module.</p>
+                </div>
+                <div class="tags"><span class="tag">HR</span><span class="tag">Accounting</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-version">Odoo 18</span>
+                    <h3>POS Receipt Customization</h3>
+                    <p>Upgrade-safe DOM-level template removal (instead of CSS hiding) to remove company branding footers and optimize receipt paper width.</p>
+                </div>
+                <div class="tags"><span class="tag">Point of Sale</span><span class="tag">Owl / QWeb</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-version">Odoo 17</span>
+                    <h3>maintenance_custom_app</h3>
+                    <p>Custom maintenance request module featuring dynamic statusbar transitions and CSV access control lists (ACLs).</p>
+                </div>
+                <div class="tags"><span class="tag">Maintenance</span><span class="tag">Security ACLs</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education & Certifications</h2>
+        <div class="edu-grid">
+            <div class="edu-card">
+                <h3>B.Sc. in Computer Science & IT</h3>
+                <p>Sudan University of Science and Technology (2012 – 2016)</p>
+            </div>
+            <div class="edu-card">
+                <h3>Google Data Analytics Professional Certificate</h3>
+                <p>Google (2024)</p>
+            </div>
+            <div class="edu-card">
+                <h3>Foundations: Data, Data, Everywhere</h3>
+                <p>Google Data Analytics</p>
+            </div>
+            <div class="edu-card">
+                <h3>Learning Python</h3>
+                <p>LinkedIn Learning</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/huda-abdalla" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/HudaAbdalla" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <p>&copy; 2026 Huda Abdalla. Built with GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
